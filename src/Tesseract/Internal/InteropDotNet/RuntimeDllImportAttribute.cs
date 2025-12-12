@@ -8,7 +8,7 @@ namespace InteropDotNet
 {
     [ComVisible(true)]
     [AttributeUsage(AttributeTargets.Method, Inherited = false, AllowMultiple = false)]
-    sealed class RuntimeDllImportAttribute : Attribute
+    sealed class DllImportAttribute : Attribute
     {
         public string EntryPoint;
 
@@ -24,7 +24,7 @@ namespace InteropDotNet
 
         public string LibraryFileName { get; private set; }
 
-        public RuntimeDllImportAttribute(string libraryFileName)
+        public DllImportAttribute(string libraryFileName)
         {
             LibraryFileName = libraryFileName;
         }

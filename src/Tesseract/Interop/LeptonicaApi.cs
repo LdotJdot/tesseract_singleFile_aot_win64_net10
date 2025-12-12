@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Runtime.InteropServices;
 using System.Text;
 using InteropDotNet;
+using DllImportAttribute = System.Runtime.InteropServices.DllImportAttribute;
 
 namespace Tesseract.Interop
 {
@@ -18,127 +19,127 @@ namespace Tesseract.Interop
     {
         #region PixA
 
-        [RuntimeDllImport(Constants.LeptonicaDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "pixaReadMultipageTiff")]
+        [DllImport(Constants.LeptonicaDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "pixaReadMultipageTiff")] public extern static 
         IntPtr pixaReadMultipageTiff(string filename);
 
-        [RuntimeDllImport(Constants.LeptonicaDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "pixaCreate")]
+        [DllImport(Constants.LeptonicaDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "pixaCreate")] public extern static 
         IntPtr pixaCreate(int n);
 
-        [RuntimeDllImport(Constants.LeptonicaDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "pixaAddPix")]
+        [DllImport(Constants.LeptonicaDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "pixaAddPix")] public extern static 
         int pixaAddPix(HandleRef pixa, HandleRef pix, PixArrayAccessType copyflag);
 
-        [RuntimeDllImport(Constants.LeptonicaDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "pixaGetPix")]
+        [DllImport(Constants.LeptonicaDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "pixaGetPix")] public extern static 
         IntPtr pixaGetPix(HandleRef pixa, int index, PixArrayAccessType accesstype);
 
-        [RuntimeDllImport(Constants.LeptonicaDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "pixaRemovePix")]
+        [DllImport(Constants.LeptonicaDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "pixaRemovePix")] public extern static 
         int pixaRemovePix(HandleRef pixa, int index);
 
-        [RuntimeDllImport(Constants.LeptonicaDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "pixaClear")]
+        [DllImport(Constants.LeptonicaDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "pixaClear")] public extern static 
         int pixaClear(HandleRef pixa);
 
-        [RuntimeDllImport(Constants.LeptonicaDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "pixaGetCount")]
+        [DllImport(Constants.LeptonicaDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "pixaGetCount")] public extern static 
         int pixaGetCount(HandleRef pixa);
        
-        [RuntimeDllImport(Constants.LeptonicaDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "pixaDestroy")]
+        [DllImport(Constants.LeptonicaDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "pixaDestroy")] public extern static 
         void pixaDestroy(ref IntPtr pix);
 
         #endregion
 
         #region Pix
 
-        [RuntimeDllImport(Constants.LeptonicaDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "pixCreate")]
+        [DllImport(Constants.LeptonicaDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "pixCreate")] public extern static 
         unsafe IntPtr pixCreate(int width, int height, int depth);
 
-        [RuntimeDllImport(Constants.LeptonicaDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "pixClone")]
+        [DllImport(Constants.LeptonicaDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "pixClone")] public extern static 
         unsafe IntPtr pixClone(HandleRef pix);
         
-        [RuntimeDllImport(Constants.LeptonicaDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "pixDestroy")]
+        [DllImport(Constants.LeptonicaDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "pixDestroy")] public extern static 
         void pixDestroy(ref IntPtr pix);
 
-        [RuntimeDllImport(Constants.LeptonicaDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "pixEqual")]
+        [DllImport(Constants.LeptonicaDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "pixEqual")] public extern static 
         int pixEqual(HandleRef pix1, HandleRef pix2, out int same);
 
-        [RuntimeDllImport(Constants.LeptonicaDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "pixGetWidth")]
+        [DllImport(Constants.LeptonicaDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "pixGetWidth")] public extern static 
         int pixGetWidth(HandleRef pix);
 
-        [RuntimeDllImport(Constants.LeptonicaDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "pixGetHeight")]
+        [DllImport(Constants.LeptonicaDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "pixGetHeight")] public extern static 
         int pixGetHeight(HandleRef pix);
 
 
-        [RuntimeDllImport(Constants.LeptonicaDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "pixGetDepth")]
+        [DllImport(Constants.LeptonicaDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "pixGetDepth")] public extern static 
         int pixGetDepth(HandleRef pix);
 
-        [RuntimeDllImport(Constants.LeptonicaDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "pixGetXRes")]
+        [DllImport(Constants.LeptonicaDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "pixGetXRes")] public extern static 
         int pixGetXRes(HandleRef pix);
 
-        [RuntimeDllImport(Constants.LeptonicaDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "pixGetYRes")]
+        [DllImport(Constants.LeptonicaDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "pixGetYRes")] public extern static 
         int pixGetYRes(HandleRef pix);
 
-        [RuntimeDllImport(Constants.LeptonicaDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "pixGetResolution")]
+        [DllImport(Constants.LeptonicaDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "pixGetResolution")] public extern static 
         int pixGetResolution(HandleRef pix, out int xres, out int yres);
 
-        [RuntimeDllImport(Constants.LeptonicaDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "pixGetWpl")]
+        [DllImport(Constants.LeptonicaDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "pixGetWpl")] public extern static 
         int pixGetWpl(HandleRef pix);
 
-        [RuntimeDllImport(Constants.LeptonicaDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "pixSetXRes")]
+        [DllImport(Constants.LeptonicaDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "pixSetXRes")] public extern static 
         int pixSetXRes(HandleRef pix, int xres);
 
-        [RuntimeDllImport(Constants.LeptonicaDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "pixSetYRes")]
+        [DllImport(Constants.LeptonicaDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "pixSetYRes")] public extern static 
         int pixSetYRes(HandleRef pix, int yres);
 
-        [RuntimeDllImport(Constants.LeptonicaDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "pixSetResolution")]
+        [DllImport(Constants.LeptonicaDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "pixSetResolution")] public extern static 
         int pixSetResolution(HandleRef pix, int xres, int yres);
 
 
-        [RuntimeDllImport(Constants.LeptonicaDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "pixScaleResolution")]
+        [DllImport(Constants.LeptonicaDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "pixScaleResolution")] public extern static 
         int pixScaleResolution(HandleRef pix, float xscale, float yscale);
 
-        [RuntimeDllImport(Constants.LeptonicaDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "pixGetData")]
+        [DllImport(Constants.LeptonicaDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "pixGetData")] public extern static 
         IntPtr pixGetData(HandleRef pix);
 
 
-        [RuntimeDllImport(Constants.LeptonicaDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "pixGetInputFormat")]
+        [DllImport(Constants.LeptonicaDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "pixGetInputFormat")] public extern static 
         ImageFormat pixGetInputFormat(HandleRef pix);
 
-        [RuntimeDllImport(Constants.LeptonicaDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "pixSetInputFormat")]
+        [DllImport(Constants.LeptonicaDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "pixSetInputFormat")] public extern static 
         int pixSetInputFormat(HandleRef pix, ImageFormat inputFormat);
 
-        [RuntimeDllImport(Constants.LeptonicaDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "pixEndianByteSwap")]
+        [DllImport(Constants.LeptonicaDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "pixEndianByteSwap")] public extern static 
         int pixEndianByteSwap(HandleRef pix);
 
-        [RuntimeDllImport(Constants.LeptonicaDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "pixRead")]
+        [DllImport(Constants.LeptonicaDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "pixRead")] public extern static 
         IntPtr pixRead(string filename);
 
-        [RuntimeDllImport(Constants.LeptonicaDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "pixReadMem")]
+        [DllImport(Constants.LeptonicaDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "pixReadMem")] public extern static 
         unsafe IntPtr pixReadMem(byte* data, int length);
 
-        [RuntimeDllImport(Constants.LeptonicaDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "pixReadMemTiff")]
+        [DllImport(Constants.LeptonicaDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "pixReadMemTiff")] public extern static 
         unsafe IntPtr pixReadMemTiff(byte* data, int length, int page);
 
-        [RuntimeDllImport(Constants.LeptonicaDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "pixReadFromMultipageTiff")]
+        [DllImport(Constants.LeptonicaDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "pixReadFromMultipageTiff")] public extern static 
         IntPtr pixReadFromMultipageTiff(string filename, ref int offset);
 
-        [RuntimeDllImport(Constants.LeptonicaDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "pixWrite")]
+        [DllImport(Constants.LeptonicaDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "pixWrite")] public extern static 
         int pixWrite(string filename, HandleRef handle, ImageFormat format);
 
-        [RuntimeDllImport(Constants.LeptonicaDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "pixDisplayWrite")]
+        [DllImport(Constants.LeptonicaDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "pixDisplayWrite")] public extern static 
         int pixDisplayWrite(HandleRef pixs, int reduction);
 
-        [RuntimeDllImport(Constants.LeptonicaDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "pixGetColormap")]
+        [DllImport(Constants.LeptonicaDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "pixGetColormap")] public extern static 
         IntPtr pixGetColormap(HandleRef pix);
 
-        [RuntimeDllImport(Constants.LeptonicaDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "pixSetColormap")]
+        [DllImport(Constants.LeptonicaDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "pixSetColormap")] public extern static 
         int pixSetColormap(HandleRef pix, HandleRef pixCmap);
 
-        [RuntimeDllImport(Constants.LeptonicaDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "pixDestroyColormap")]
+        [DllImport(Constants.LeptonicaDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "pixDestroyColormap")] public extern static 
         int pixDestroyColormap(HandleRef pix);
 
         // pixconv.h functions
 
-        [RuntimeDllImport(Constants.LeptonicaDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "pixConvertRGBToGray")]
+        [DllImport(Constants.LeptonicaDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "pixConvertRGBToGray")] public extern static 
         IntPtr pixConvertRGBToGray(HandleRef pix, float rwt, float gwt, float bwt);
 
-        [RuntimeDllImport(Constants.LeptonicaDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "pixConvertTo8")]
+        [DllImport(Constants.LeptonicaDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "pixConvertTo8")] public extern static 
         IntPtr pixConvertTo8(HandleRef pix, int cmapflag);
 
 
@@ -146,96 +147,96 @@ namespace Tesseract.Interop
 
         // skew
 
-        [RuntimeDllImport(Constants.LeptonicaDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "pixDeskewGeneral")]
+        [DllImport(Constants.LeptonicaDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "pixDeskewGeneral")] public extern static 
         IntPtr pixDeskewGeneral(HandleRef pix, int redSweep, float sweepRange, float sweepDelta, int redSearch, int thresh, out float pAngle, out float pConf);
 
-        [RuntimeDllImport(Constants.LeptonicaDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "pixFindSkew")]
+        [DllImport(Constants.LeptonicaDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "pixFindSkew")] public extern static 
         int pixFindSkew(HandleRef pixs, out float pangle, out float pconf);
 
         // rotation
 
-        [RuntimeDllImport(Constants.LeptonicaDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "pixRotate")]
+        [DllImport(Constants.LeptonicaDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "pixRotate")] public extern static 
         IntPtr pixRotate(HandleRef pixs, float angle, RotationMethod type, RotationFill fillColor, int width, int heigh);
 
-        [RuntimeDllImport(Constants.LeptonicaDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "pixRotateOrth")]
+        [DllImport(Constants.LeptonicaDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "pixRotateOrth")] public extern static 
         IntPtr pixRotateOrth(HandleRef pixs, int quads);
 
-        [RuntimeDllImport(Constants.LeptonicaDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "pixRotateAMGray")]
+        [DllImport(Constants.LeptonicaDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "pixRotateAMGray")] public extern static 
         IntPtr pixRotateAMGray(HandleRef pixs, float angle, byte grayval);
 
-        [RuntimeDllImport(Constants.LeptonicaDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "pixRotate90")]
+        [DllImport(Constants.LeptonicaDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "pixRotate90")] public extern static 
         IntPtr pixRotate90(HandleRef pixs, int direction);
 
         // Grayscale
 
-        [RuntimeDllImport(Constants.LeptonicaDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "pixCloseGray")]
+        [DllImport(Constants.LeptonicaDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "pixCloseGray")] public extern static 
         IntPtr pixCloseGray(HandleRef pixs, int hsize, int vsize);
 
-        [RuntimeDllImport(Constants.LeptonicaDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "pixErodeGray")]
+        [DllImport(Constants.LeptonicaDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "pixErodeGray")] public extern static 
         IntPtr pixErodeGray(HandleRef pixs, int hsize, int vsize);
 
-        [RuntimeDllImport(Constants.LeptonicaDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "pixAddGray")]
+        [DllImport(Constants.LeptonicaDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "pixAddGray")] public extern static 
         IntPtr pixAddGray(HandleRef pixd, HandleRef pixs1, HandleRef pixs2);
 
-        [RuntimeDllImport(Constants.LeptonicaDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "pixOpenGray")]
+        [DllImport(Constants.LeptonicaDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "pixOpenGray")] public extern static 
         IntPtr pixOpenGray(HandleRef pixs, int hsize, int vsize);
 
-        [RuntimeDllImport(Constants.LeptonicaDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "pixCombineMasked")]
+        [DllImport(Constants.LeptonicaDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "pixCombineMasked")] public extern static 
         int pixCombineMasked(HandleRef pixd, HandleRef pixs, HandleRef pixm);
 
         // Threshold
 
-        [RuntimeDllImport(Constants.LeptonicaDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "pixThresholdToValue")]
+        [DllImport(Constants.LeptonicaDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "pixThresholdToValue")] public extern static 
         IntPtr pixThresholdToValue(HandleRef pixd, HandleRef pixs, int threshval, int setval);
 
-        [RuntimeDllImport(Constants.LeptonicaDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "pixThresholdToBinary")]
+        [DllImport(Constants.LeptonicaDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "pixThresholdToBinary")] public extern static 
         IntPtr pixThresholdToBinary(HandleRef pixs, int thresh);
 
-        [RuntimeDllImport(Constants.LeptonicaDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "pixInvert")]
+        [DllImport(Constants.LeptonicaDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "pixInvert")] public extern static 
         IntPtr pixInvert(HandleRef pixd, HandleRef pixs);
 
-        [RuntimeDllImport(Constants.LeptonicaDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "pixBackgroundNormFlex")]
+        [DllImport(Constants.LeptonicaDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "pixBackgroundNormFlex")] public extern static 
         IntPtr pixBackgroundNormFlex(HandleRef pixs, int sx, int sy, int smoothx, int smoothy, int delta);
 
-        [RuntimeDllImport(Constants.LeptonicaDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "pixGammaTRCMasked")]
+        [DllImport(Constants.LeptonicaDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "pixGammaTRCMasked")] public extern static 
         IntPtr pixGammaTRCMasked(HandleRef pixd, HandleRef pixs, HandleRef pixm, float gamma, int minval, int maxval);
 
-        [RuntimeDllImport(Constants.LeptonicaDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "pixHMT")]
+        [DllImport(Constants.LeptonicaDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "pixHMT")] public extern static 
         IntPtr pixHMT(HandleRef pixd, HandleRef pixs, HandleRef sel);
 
-        [RuntimeDllImport(Constants.LeptonicaDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "pixDilate")]
+        [DllImport(Constants.LeptonicaDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "pixDilate")] public extern static 
         IntPtr pixDilate(HandleRef pixd, HandleRef pixs, HandleRef sel);
 
-        [RuntimeDllImport(Constants.LeptonicaDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "pixSubtract")]
+        [DllImport(Constants.LeptonicaDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "pixSubtract")] public extern static 
         IntPtr pixSubtract(HandleRef pixd, HandleRef pixs1, HandleRef pixs2);
 
         // Sel
 
-        [RuntimeDllImport(Constants.LeptonicaDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "selCreateFromString")]
+        [DllImport(Constants.LeptonicaDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "selCreateFromString")] public extern static 
         IntPtr selCreateFromString(string text, int h, int w, string name);
 
-        [RuntimeDllImport(Constants.LeptonicaDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "selCreateBrick")]
+        [DllImport(Constants.LeptonicaDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "selCreateBrick")] public extern static 
         IntPtr selCreateBrick(int h, int w, int cy, int cx, SelType type);
 
-        [RuntimeDllImport(Constants.LeptonicaDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "selDestroy")]
+        [DllImport(Constants.LeptonicaDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "selDestroy")] public extern static 
         void selDestroy(ref IntPtr psel);
 
         // Binarization - src/binarize.c
 
-        [RuntimeDllImport(Constants.LeptonicaDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "pixOtsuAdaptiveThreshold")]
+        [DllImport(Constants.LeptonicaDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "pixOtsuAdaptiveThreshold")] public extern static 
         int pixOtsuAdaptiveThreshold(HandleRef pix, int sx, int sy, int smoothx, int smoothy, float scorefract, out IntPtr ppixth, out IntPtr ppixd);
 
 
-        [RuntimeDllImport(Constants.LeptonicaDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "pixSauvolaBinarize")]
+        [DllImport(Constants.LeptonicaDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "pixSauvolaBinarize")] public extern static 
         int pixSauvolaBinarize(HandleRef pix, int whsize, float factor, int addborder, out IntPtr ppixm, out IntPtr ppixsd, out IntPtr ppixth, out IntPtr ppixd);
 
 
-        [RuntimeDllImport(Constants.LeptonicaDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "pixSauvolaBinarizeTiled")]
+        [DllImport(Constants.LeptonicaDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "pixSauvolaBinarizeTiled")] public extern static 
         int pixSauvolaBinarizeTiled(HandleRef pix, int whsize, float factor, int nx, int ny, out IntPtr ppixth, out IntPtr ppixd);
 
         // Scaling - src/scale.c
 
-        [RuntimeDllImport(Constants.LeptonicaDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "pixScale")]
+        [DllImport(Constants.LeptonicaDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "pixScale")] public extern static 
         IntPtr pixScale(HandleRef pixs, float scalex, float scaley);
 
         #endregion
@@ -249,7 +250,7 @@ namespace Tesseract.Interop
         /// </summary>
         /// <param name="depth">The depth of the pix in bpp, can be 2, 4, or 8</param>
         /// <returns>The pointer to the color map, or null on error.</returns>
-        [RuntimeDllImport(Constants.LeptonicaDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "pixcmapCreate")]
+        [DllImport(Constants.LeptonicaDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "pixcmapCreate")] public extern static 
         IntPtr pixcmapCreate(int depth);
 
         /// <summary>
@@ -259,7 +260,7 @@ namespace Tesseract.Interop
         /// <param name="hasBlack">If set to 1 the first color will be black.</param>
         /// <param name="hasWhite">If set to 1 the last color will be white.</param>
         /// <returns>The pointer to the color map, or null on error.</returns>
-        [RuntimeDllImport(Constants.LeptonicaDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "pixcmapCreateRandom")]
+        [DllImport(Constants.LeptonicaDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "pixcmapCreateRandom")] public extern static 
         IntPtr pixcmapCreateRandom(int depth, int hasBlack, int hasWhite);
 
         /// <summary>
@@ -268,7 +269,7 @@ namespace Tesseract.Interop
         /// <param name="depth">The depth of the pix in bpp, can be 2, 4, or 8</param>
         /// <param name="levels">The number of levels (must be between 2 and 2^<paramref name="depth"/></param>
         /// <returns>The pointer to the colormap, or null on error.</returns>
-        [RuntimeDllImport(Constants.LeptonicaDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "pixcmapCreateLinear")]
+        [DllImport(Constants.LeptonicaDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "pixcmapCreateLinear")] public extern static 
         IntPtr pixcmapCreateLinear(int depth, int levels);
 
         /// <summary>
@@ -276,14 +277,14 @@ namespace Tesseract.Interop
         /// </summary>
         /// <param name="cmaps">The pointer to the colormap instance.</param>
         /// <returns>The pointer to the colormap, or null on error.</returns>
-        [RuntimeDllImport(Constants.LeptonicaDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "pixcmapCopy")]
+        [DllImport(Constants.LeptonicaDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "pixcmapCopy")] public extern static 
         IntPtr pixcmapCopy(HandleRef cmaps);
 
         /// <summary>
         /// Destorys and cleans up any memory used by the color map.
         /// </summary>
         /// <param name="cmap">The pointer to the colormap instance, set to null on success.</param>
-        [RuntimeDllImport(Constants.LeptonicaDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "pixcmapDestroy")]
+        [DllImport(Constants.LeptonicaDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "pixcmapDestroy")] public extern static 
         void pixcmapDestroy(ref IntPtr cmap);
 
         // colormap metadata (depth, count, etc)
@@ -293,7 +294,7 @@ namespace Tesseract.Interop
         /// </summary>
         /// <param name="cmap">The pointer to the colormap instance.</param>
         /// <returns>Returns the number of color entries in the color map, or 0 on error.</returns>
-        [RuntimeDllImport(Constants.LeptonicaDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "pixcmapGetCount")]
+        [DllImport(Constants.LeptonicaDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "pixcmapGetCount")] public extern static 
         int pixcmapGetCount(HandleRef cmap);
 
         /// <summary>
@@ -301,12 +302,12 @@ namespace Tesseract.Interop
         /// </summary>
         /// <param name="cmap">The pointer to the colormap instance.</param>
         /// <returns>Returns the number of free color entries in the color map, or 0 on error.</returns>
-        [RuntimeDllImport(Constants.LeptonicaDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "pixcmapGetFreeCount")]
+        [DllImport(Constants.LeptonicaDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "pixcmapGetFreeCount")] public extern static 
         int pixcmapGetFreeCount(HandleRef cmap);
 
 
         /// <returns>Returns color maps depth, or 0 on error.</returns>
-        [RuntimeDllImport(Constants.LeptonicaDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "pixcmapGetDepth")]
+        [DllImport(Constants.LeptonicaDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "pixcmapGetDepth")] public extern static 
         int pixcmapGetDepth(HandleRef cmap);
 
         /// <summary>
@@ -315,7 +316,7 @@ namespace Tesseract.Interop
         /// <param name="cmap">The pointer to the colormap instance.</param>
         /// <param name="minDepth">Returns the minimum depth to support the colormap</param>
         /// <returns>Returns 0 if OK, 1 on error.</returns>
-        [RuntimeDllImport(Constants.LeptonicaDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "pixcmapGetMinDepth")]
+        [DllImport(Constants.LeptonicaDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "pixcmapGetMinDepth")] public extern static 
         int pixcmapGetMinDepth(HandleRef cmap, out int minDepth);
 
         // colormap - color addition\clearing
@@ -325,14 +326,14 @@ namespace Tesseract.Interop
         /// </summary>
         /// <param name="cmap">The pointer to the colormap instance.</param>
         /// <returns>Returns 0 if OK, 1 on error.</returns>
-        [RuntimeDllImport(Constants.LeptonicaDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "pixcmapClear")]
+        [DllImport(Constants.LeptonicaDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "pixcmapClear")] public extern static 
         int pixcmapClear(HandleRef cmap);
 
         /// <summary>
         /// Adds the color to the pix color map if their is room.
         /// </summary>
         /// <returns>Returns 0 if OK, 1 on error.</returns>
-        [RuntimeDllImport(Constants.LeptonicaDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "pixcmapAddColor")]
+        [DllImport(Constants.LeptonicaDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "pixcmapAddColor")] public extern static 
         int pixcmapAddColor(HandleRef cmap, int redValue, int greenValue, int blueValue);
 
         /// <summary>
@@ -344,7 +345,7 @@ namespace Tesseract.Interop
         /// <param name="blueValue">The blue value</param>
         /// <param name="colorIndex">The index of the new color if it was added, or the existing color if it already existed.</param>
         /// <returns>Returns 0 for success, 1 for error, 2 for not enough space.</returns>
-        [RuntimeDllImport(Constants.LeptonicaDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "pixcmapAddNewColor")]
+        [DllImport(Constants.LeptonicaDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "pixcmapAddNewColor")] public extern static 
         int pixcmapAddNewColor(HandleRef cmap, int redValue, int greenValue, int blueValue, out int colorIndex);
 
         /// <summary>
@@ -359,7 +360,7 @@ namespace Tesseract.Interop
         /// <param name="blueValue">The blue value</param>
         /// <param name="colorIndex">The index of the new color if it was added, or the existing color if it already existed.</param>
         /// <returns>Returns 0 for success, 1 for error, 2 for not enough space.</returns>
-        [RuntimeDllImport(Constants.LeptonicaDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "pixcmapAddNearestColor")]
+        [DllImport(Constants.LeptonicaDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "pixcmapAddNearestColor")] public extern static 
         int pixcmapAddNearestColor(HandleRef cmap, int redValue, int greenValue, int blueValue, out int colorIndex);
 
         /// <summary>
@@ -371,7 +372,7 @@ namespace Tesseract.Interop
         /// <param name="blueValue">The blue value</param>
         /// <param name="usable">Returns 1 if usable; 0 if not.</param>
         /// <returns>Returns 0 if OK, 1 on error.</returns>
-        [RuntimeDllImport(Constants.LeptonicaDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "pixcmapUsableColor")]
+        [DllImport(Constants.LeptonicaDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "pixcmapUsableColor")] public extern static 
         int pixcmapUsableColor(HandleRef cmap, int redValue, int greenValue, int blueValue, out int usable);
 
         /// <summary>
@@ -381,7 +382,7 @@ namespace Tesseract.Interop
         /// <param name="color">The color to add (0 for black; 1 for white)</param>
         /// <param name="index">The index of the color.</param>
         /// <returns>Returns 0 if OK; 1 on error.</returns>
-        [RuntimeDllImport(Constants.LeptonicaDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "pixcmapAddBlackOrWhite")]
+        [DllImport(Constants.LeptonicaDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "pixcmapAddBlackOrWhite")] public extern static 
         int pixcmapAddBlackOrWhite(HandleRef cmap, int color, out int index);
 
         /// <summary>
@@ -392,7 +393,7 @@ namespace Tesseract.Interop
         /// <param name="setBlack">0 for no operation; 1 to set darket color to black</param>
         /// <param name="setWhite">0 for no operation; 1 to set lightest color to white</param>
         /// <returns>Returns 0 if OK; 1 on error.</returns>
-        [RuntimeDllImport(Constants.LeptonicaDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "pixcmapSetBlackAndWhite")]
+        [DllImport(Constants.LeptonicaDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "pixcmapSetBlackAndWhite")] public extern static 
         int pixcmapSetBlackAndWhite(HandleRef cmap, int setBlack, int setWhite);
 
         // color access - color entry access
@@ -406,7 +407,7 @@ namespace Tesseract.Interop
         /// <param name="blueValue">The color entry's blue value.</param>
         /// <param name="greenValue">The color entry's green value.</param>
         /// <returns>Returns 0 if OK; 1 if not accessable (caller should check).</returns>
-        [RuntimeDllImport(Constants.LeptonicaDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "pixcmapGetColor")]
+        [DllImport(Constants.LeptonicaDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "pixcmapGetColor")] public extern static 
         int pixcmapGetColor(HandleRef cmap, int index, out int redValue, out int blueValue, out int greenValue);
 
         /// <summary>
@@ -419,7 +420,7 @@ namespace Tesseract.Interop
         /// <param name="index">The index of the color entry.</param>
         /// <param name="color">The color entry as 32 bit value</param>
         /// <returns>Returns 0 if OK; 1 if not accessable (caller should check).</returns>
-        [RuntimeDllImport(Constants.LeptonicaDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "pixcmapGetColor32")]
+        [DllImport(Constants.LeptonicaDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "pixcmapGetColor32")] public extern static 
         int pixcmapGetColor32(HandleRef cmap, int index, out int color);
 
         /// <summary>
@@ -431,13 +432,13 @@ namespace Tesseract.Interop
         /// <param name="blueValue"></param>
         /// <param name="greenValue"></param>
         /// <returns>Returns 0 if OK; 1 if not accessable (caller should check).</returns>
-        [RuntimeDllImport(Constants.LeptonicaDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "pixcmapResetColor")]
+        [DllImport(Constants.LeptonicaDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "pixcmapResetColor")] public extern static 
         int pixcmapResetColor(HandleRef cmap, int index, int redValue, int blueValue, int greenValue);
 
         /// <summary>
         /// Gets the index of the color entry with the specified color, return 0 if found; 1 if not.
         /// </summary>
-        [RuntimeDllImport(Constants.LeptonicaDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "pixcmapGetIndex")]
+        [DllImport(Constants.LeptonicaDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "pixcmapGetIndex")] public extern static 
         int pixcmapGetIndex(HandleRef cmap, int redValue, int blueValue, int greenValue, out int index);
 
 
@@ -445,7 +446,7 @@ namespace Tesseract.Interop
         /// Returns 0 if the color exists in the color map; otherwise 1.
         /// </summary>
         /// <returns>Returns 0 if OK; 1 on error.</returns>
-        [RuntimeDllImport(Constants.LeptonicaDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "pixcmapHasColor")]
+        [DllImport(Constants.LeptonicaDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "pixcmapHasColor")] public extern static 
         int pixcmapHasColor(HandleRef cmap, int color);
 
 
@@ -453,14 +454,14 @@ namespace Tesseract.Interop
         /// Returns the number of unique grey colors including black and white.
         /// </summary>
         /// <returns>Returns 0 if OK; 1 on error.</returns>
-        [RuntimeDllImport(Constants.LeptonicaDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "pixcmapCountGrayColors")]
+        [DllImport(Constants.LeptonicaDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "pixcmapCountGrayColors")] public extern static 
         int pixcmapCountGrayColors(HandleRef cmap, out int ngray);
 
         /// <summary>
         /// Finds the index of the color entry with the rank intensity.
         /// </summary>
         /// <returns>Returns 0 if OK; 1 on error.</returns>
-        [RuntimeDllImport(Constants.LeptonicaDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "pixcmapCountGrayColors")]
+        [DllImport(Constants.LeptonicaDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "pixcmapCountGrayColors")] public extern static 
         int pixcmapGetRankIntensity(HandleRef cmap, float rankVal, out int index);
 
 
@@ -468,7 +469,7 @@ namespace Tesseract.Interop
         /// Finds the index of the color entry closest to the specified color.
         /// </summary>
         /// <returns>Returns 0 if OK; 1 on error.</returns>
-        [RuntimeDllImport(Constants.LeptonicaDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "pixcmapGetNearestIndex")]
+        [DllImport(Constants.LeptonicaDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "pixcmapGetNearestIndex")] public extern static 
         int pixcmapGetNearestIndex(HandleRef cmap, int rVal, int bVal, int gVal, out int index);
 
         /// <summary>
@@ -478,45 +479,45 @@ namespace Tesseract.Interop
         /// Should only be used on gray colormaps.
         /// </remarks>
         /// <returns>Returns 0 if OK; 1 on error.</returns>
-        [RuntimeDllImport(Constants.LeptonicaDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "pixcmapGetNearestGrayIndex")]
+        [DllImport(Constants.LeptonicaDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "pixcmapGetNearestGrayIndex")] public extern static 
         int pixcmapGetNearestGrayIndex(HandleRef cmap, int val, out int index);
 
         // color map conversion
 
-        [RuntimeDllImport(Constants.LeptonicaDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "pixcmapGrayToColor")]
+        [DllImport(Constants.LeptonicaDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "pixcmapGrayToColor")] public extern static 
         IntPtr pixcmapGrayToColor(int color);
 
 
-        [RuntimeDllImport(Constants.LeptonicaDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "pixcmapColorToGray")]
+        [DllImport(Constants.LeptonicaDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "pixcmapColorToGray")] public extern static 
         IntPtr pixcmapColorToGray(HandleRef cmaps, float redWeight, float greenWeight, float blueWeight);
 
         // colormap serialization
 
-        [RuntimeDllImport(Constants.LeptonicaDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "pixcmapColorToGray")]
+        [DllImport(Constants.LeptonicaDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "pixcmapColorToGray")] public extern static 
         int pixcmapToArrays(HandleRef cmap, out IntPtr redMap, out IntPtr blueMap, out IntPtr greenMap);
 
 
-        [RuntimeDllImport(Constants.LeptonicaDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "pixcmapToRGBTable")]
+        [DllImport(Constants.LeptonicaDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "pixcmapToRGBTable")] public extern static 
         int pixcmapToRGBTable(HandleRef cmap, out IntPtr colorTable, out int colorCount);
 
 
-        [RuntimeDllImport(Constants.LeptonicaDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "pixcmapSerializeToMemory")]
+        [DllImport(Constants.LeptonicaDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "pixcmapSerializeToMemory")] public extern static 
         int pixcmapSerializeToMemory(HandleRef cmap, out int components, out int colorCount, out IntPtr colorData, out int colorDataLength);
 
 
-        [RuntimeDllImport(Constants.LeptonicaDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "pixcmapDeserializeFromMemory")]
+        [DllImport(Constants.LeptonicaDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "pixcmapDeserializeFromMemory")] public extern static 
         IntPtr pixcmapDeserializeFromMemory(HandleRef colorData, int colorCount, int colorDataLength);
 
         // colormap transformations 
 
-        [RuntimeDllImport(Constants.LeptonicaDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "pixcmapGammaTRC")]
+        [DllImport(Constants.LeptonicaDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "pixcmapGammaTRC")] public extern static 
         int pixcmapGammaTRC(HandleRef cmap, float gamma, int minVal, int maxVal);
 
 
-        [RuntimeDllImport(Constants.LeptonicaDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "pixcmapContrastTRC")]
+        [DllImport(Constants.LeptonicaDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "pixcmapContrastTRC")] public extern static 
         int pixcmapContrastTRC(HandleRef cmap, float factor);
 
-        [RuntimeDllImport(Constants.LeptonicaDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "pixcmapShiftIntensity")]
+        [DllImport(Constants.LeptonicaDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "pixcmapShiftIntensity")] public extern static 
         int pixcmapShiftIntensity(HandleRef cmap, float fraction);
 
 
@@ -524,44 +525,23 @@ namespace Tesseract.Interop
 
         #region Box
 
-        [RuntimeDllImport(Constants.LeptonicaDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "boxaGetCount")]
+        [DllImport(Constants.LeptonicaDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "boxaGetCount")] public extern static 
         int boxaGetCount(HandleRef boxa);
 
-        [RuntimeDllImport(Constants.LeptonicaDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "boxaGetBox")]
+        [DllImport(Constants.LeptonicaDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "boxaGetBox")] public extern static 
         IntPtr boxaGetBox(HandleRef boxa, int index, PixArrayAccessType accesstype);
 
-        [RuntimeDllImport(Constants.LeptonicaDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "boxGetGeometry")]
+        [DllImport(Constants.LeptonicaDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "boxGetGeometry")] public extern static 
         int boxGetGeometry(HandleRef box, out int px, out int py, out int pw, out int ph);
 
-        [RuntimeDllImport(Constants.LeptonicaDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "boxDestroy")]
+        [DllImport(Constants.LeptonicaDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "boxDestroy")] public extern static 
         void boxDestroy(ref IntPtr box);
 
-        [RuntimeDllImport(Constants.LeptonicaDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "boxaDestroy")]
+        [DllImport(Constants.LeptonicaDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "boxaDestroy")] public extern static 
         void boxaDestroy(ref IntPtr box);
 
         #endregion
     }
 
-    unsafe static class LeptonicaApi
-    {
-        private static ILeptonicaApiSignatures native;
-
-        public static ILeptonicaApiSignatures Native
-        {
-            get
-            {
-                if (native == null)
-                    Initialize();
-                return native;
-            }
-        }
-
-        public static void Initialize()
-        {
-            if (native == null)
-            {
-                native = InteropRuntimeImplementer.CreateInstance<ILeptonicaApiSignatures>();
-            }
-        }
-    }
+  
 }

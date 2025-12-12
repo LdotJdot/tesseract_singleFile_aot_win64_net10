@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using System.Runtime.InteropServices;
 using System.Text;
 using Tesseract.Internal;
+using DllImportAttribute = System.Runtime.InteropServices.DllImportAttribute;
 
 namespace Tesseract.Interop
 {
@@ -17,211 +18,212 @@ namespace Tesseract.Interop
     /// </remarks>
     public interface ITessApiSignatures
     {
-        [RuntimeDllImport(Constants.TesseractDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "TessBaseAPIGetComponentImages")]
-        IntPtr BaseAPIGetComponentImages(HandleRef handle, PageIteratorLevel level, int text_only, IntPtr pixa, IntPtr blockids);
+        [DllImport(Constants.TesseractDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "TessBaseAPIGetComponentImages")]
+        public extern static IntPtr BaseAPIGetComponentImages(HandleRef handle, PageIteratorLevel level, int text_only, IntPtr pixa, IntPtr blockids);
 
-        [RuntimeDllImport(Constants.TesseractDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "TessBaseAPIAnalyseLayout")]
-        IntPtr BaseAPIAnalyseLayout(HandleRef handle);
+        [DllImport(Constants.TesseractDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "TessBaseAPIAnalyseLayout")]
+        public extern static IntPtr BaseAPIAnalyseLayout(HandleRef handle);
 
-        [RuntimeDllImport(Constants.TesseractDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "TessBaseAPIClear")]
-        void BaseAPIClear(HandleRef handle);
+        [DllImport(Constants.TesseractDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "TessBaseAPIClear")]
+        public extern static void BaseAPIClear(HandleRef handle);
 
         /// <summary>
         /// Creates a new BaseAPI instance
         /// </summary>
         /// <returns></returns>
-        [RuntimeDllImport(Constants.TesseractDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "TessBaseAPICreate")]
-        IntPtr BaseApiCreate();
+        [DllImport(Constants.TesseractDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "TessBaseAPICreate")]
+        public extern static IntPtr BaseApiCreate();
 
         // Base API
         /// <summary>
         /// Deletes a base api instance.
         /// </summary>
         /// <returns></returns>
-        [RuntimeDllImport(Constants.TesseractDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "TessBaseAPIDelete")]
-        void BaseApiDelete(HandleRef ptr);
+        [DllImport(Constants.TesseractDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "TessBaseAPIDelete")]
+        public extern static void BaseApiDelete(HandleRef ptr);
 
-        [RuntimeDllImport(Constants.TesseractDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "TessBaseAPIDetectOrientationScript")]
-        int TessBaseAPIDetectOrientationScript(HandleRef handle, out int orient_deg, out float orient_conf, out IntPtr script_name, out float script_conf);
+        [DllImport(Constants.TesseractDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "TessBaseAPIDetectOrientationScript")]
+        public extern static int TessBaseAPIDetectOrientationScript(HandleRef handle, out int orient_deg, out float orient_conf, out IntPtr script_name, out float script_conf);
 
-        [RuntimeDllImport(Constants.TesseractDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "TessBaseAPIGetBoolVariable")]
-        int BaseApiGetBoolVariable(HandleRef handle, string name, out int value);
+        [DllImport(Constants.TesseractDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "TessBaseAPIGetBoolVariable")]
+        public extern static int BaseApiGetBoolVariable(HandleRef handle, string name, out int value);
 
-        [RuntimeDllImport(Constants.TesseractDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "TessBaseAPIGetDoubleVariable")]
-        int BaseApiGetDoubleVariable(HandleRef handle, string name, out double value);
+        [DllImport(Constants.TesseractDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "TessBaseAPIGetDoubleVariable")]
+        public extern static int BaseApiGetDoubleVariable(HandleRef handle, string name, out double value);
 
-        [RuntimeDllImport(Constants.TesseractDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "TessBaseAPIGetHOCRText")]
-        IntPtr BaseApiGetHOCRTextInternal(HandleRef handle, int pageNum);
+        [DllImport(Constants.TesseractDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "TessBaseAPIGetHOCRText")]
+        public extern static IntPtr BaseApiGetHOCRTextInternal(HandleRef handle, int pageNum);
 
-        [RuntimeDllImport(Constants.TesseractDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "TessBaseAPIGetAltoText")]
-        IntPtr BaseApiGetAltoTextInternal(HandleRef handle, int pageNum);
+        [DllImport(Constants.TesseractDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "TessBaseAPIGetAltoText")]
+        public extern static IntPtr BaseApiGetAltoTextInternal(HandleRef handle, int pageNum);
 
-        [RuntimeDllImport(Constants.TesseractDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "TessBaseAPIGetTsvText")]
-        IntPtr BaseApiGetTsvTextInternal(HandleRef handle, int pageNum);
+        [DllImport(Constants.TesseractDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "TessBaseAPIGetTsvText")]
+        public extern static IntPtr BaseApiGetTsvTextInternal(HandleRef handle, int pageNum);
 
-        [RuntimeDllImport(Constants.TesseractDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "TessBaseAPIGetBoxText")]
-        IntPtr BaseApiGetBoxTextInternal(HandleRef handle, int pageNum);
+        [DllImport(Constants.TesseractDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "TessBaseAPIGetBoxText")]
+        public extern static IntPtr BaseApiGetBoxTextInternal(HandleRef handle, int pageNum);
 
-        [RuntimeDllImport(Constants.TesseractDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "TessBaseAPIGetLSTMBoxText")]
-        IntPtr BaseApiGetLSTMBoxTextInternal(HandleRef handle, int pageNum);
+        [DllImport(Constants.TesseractDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "TessBaseAPIGetLSTMBoxText")]
+        public extern static IntPtr BaseApiGetLSTMBoxTextInternal(HandleRef handle, int pageNum);
 
-        [RuntimeDllImport(Constants.TesseractDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "TessBaseAPIGetWordStrBoxText")]
-        IntPtr BaseApiGetWordStrBoxTextInternal(HandleRef handle, int pageNum);
+        [DllImport(Constants.TesseractDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "TessBaseAPIGetWordStrBoxText")]
+        public extern static IntPtr BaseApiGetWordStrBoxTextInternal(HandleRef handle, int pageNum);
 
-        [RuntimeDllImport(Constants.TesseractDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "TessBaseAPIGetUNLVText")]
-        IntPtr BaseApiGetUNLVTextInternal(HandleRef handle);
+        [DllImport(Constants.TesseractDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "TessBaseAPIGetUNLVText")]
+        public extern static IntPtr BaseApiGetUNLVTextInternal(HandleRef handle);
 
-        [RuntimeDllImport(Constants.TesseractDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "TessBaseAPIGetIntVariable")]
-        int BaseApiGetIntVariable(HandleRef handle, string name, out int value);
+        [DllImport(Constants.TesseractDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "TessBaseAPIGetIntVariable")]
+        public extern static int BaseApiGetIntVariable(HandleRef handle, string name, out int value);
 
-        [RuntimeDllImport(Constants.TesseractDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "TessBaseAPIGetIterator")]
-        IntPtr BaseApiGetIterator(HandleRef handle);
+        [DllImport(Constants.TesseractDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "TessBaseAPIGetIterator")]
+        public extern static IntPtr BaseApiGetIterator(HandleRef handle);
 
-        [RuntimeDllImport(Constants.TesseractDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "TessBaseAPIGetPageSegMode")]
-        PageSegMode BaseAPIGetPageSegMode(HandleRef handle);
+        [DllImport(Constants.TesseractDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "TessBaseAPIGetPageSegMode")]
+        public extern static PageSegMode BaseAPIGetPageSegMode(HandleRef handle);
 
-        [RuntimeDllImport(Constants.TesseractDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "TessBaseAPIGetStringVariable")]
-        IntPtr BaseApiGetStringVariableInternal(HandleRef handle, string name);
+        [DllImport(Constants.TesseractDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "TessBaseAPIGetStringVariable")]
+        public extern static IntPtr BaseApiGetStringVariableInternal(HandleRef handle, string name);
 
-        [RuntimeDllImport(Constants.TesseractDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "TessBaseAPIGetThresholdedImage")]
-        IntPtr BaseAPIGetThresholdedImage(HandleRef handle);
+        [DllImport(Constants.TesseractDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "TessBaseAPIGetThresholdedImage")]
+        public extern static IntPtr BaseAPIGetThresholdedImage(HandleRef handle);
 
         // The following were causing issues on Linux/MacOsX when used in .net core
-        //[RuntimeDllImport(Constants.TesseractDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "TessBaseAPIProcessPages")]
+        //[DllImport(Constants.TesseractDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "TessBaseAPIProcessPages")]
         //int BaseAPIProcessPages(HandleRef handle, string filename, string retry_config, int timeout_millisec, HandleRef renderer);
 
-        //[RuntimeDllImport(Constants.TesseractDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "TessBaseAPIProcessPage")]
+        //[DllImport(Constants.TesseractDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "TessBaseAPIProcessPage")]
         //int BaseAPIProcessPage(HandleRef handle, Pix pix, int page_index, string filename, string retry_config, int timeout_millisec, HandleRef renderer);
 
-        [RuntimeDllImport(Constants.TesseractDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "TessBaseAPISetInputName")]
-        void BaseAPISetInputName(HandleRef handle, string name);
+        [DllImport(Constants.TesseractDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "TessBaseAPISetInputName")]
+        public extern static void BaseAPISetInputName(HandleRef handle, string name);
 
-        [RuntimeDllImport(Constants.TesseractDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "TessBaseAPIGetDatapath")]
-        string BaseAPIGetDatapath(HandleRef handle);
+        [DllImport(Constants.TesseractDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "TessBaseAPIGetDatapath")]
+        public extern static string BaseAPIGetDatapath(HandleRef handle);
 
-        [RuntimeDllImport(Constants.TesseractDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "TessBaseAPISetOutputName")]
-        void BaseAPISetOutputName(HandleRef handle, string name);
+        [DllImport(Constants.TesseractDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "TessBaseAPISetOutputName")]
+        public extern static void BaseAPISetOutputName(HandleRef handle, string name);
 
-        [RuntimeDllImport(Constants.TesseractDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "TessBaseAPIGetUTF8Text")]
-        IntPtr BaseAPIGetUTF8TextInternal(HandleRef handle);
+        [DllImport(Constants.TesseractDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "TessBaseAPIGetUTF8Text")]
+        public extern static IntPtr BaseAPIGetUTF8TextInternal(HandleRef handle);
 
-        [RuntimeDllImport(Constants.TesseractDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "TessBaseAPIInit4")]
-        int BaseApiInit(HandleRef handle, string datapath, string language, int mode,
+        [DllImport(Constants.TesseractDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "TessBaseAPIInit4")]
+        public extern static int BaseApiInit(HandleRef handle, string datapath, string language, int mode,
                                       string[] configs, int configs_size,
                                       string[] vars_vec, string[] vars_values, UIntPtr vars_vec_size,
                                       bool set_only_non_debug_params);
 
-        [RuntimeDllImport(Constants.TesseractDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "TessBaseAPIMeanTextConf")]
-        int BaseAPIMeanTextConf(HandleRef handle);
+        [DllImport(Constants.TesseractDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "TessBaseAPIMeanTextConf")]
+        public extern static int BaseAPIMeanTextConf(HandleRef handle);
 
-        [RuntimeDllImport(Constants.TesseractDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "TessBaseAPIRecognize")]
-        int BaseApiRecognize(HandleRef handle, HandleRef monitor);
+        [DllImport(Constants.TesseractDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "TessBaseAPIRecognize")]
+        public extern static int BaseApiRecognize(HandleRef handle, HandleRef monitor);
 
-        [RuntimeDllImport(Constants.TesseractDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "TessBaseAPISetDebugVariable")]
-        int BaseApiSetDebugVariable(HandleRef handle, string name, IntPtr valPtr);
+        [DllImport(Constants.TesseractDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "TessBaseAPISetDebugVariable")]
+        public extern static int BaseApiSetDebugVariable(HandleRef handle, string name, IntPtr valPtr);
 
         // image analysis
-        [RuntimeDllImport(Constants.TesseractDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "TessBaseAPISetImage2")]
-        void BaseApiSetImage(HandleRef handle, HandleRef pixHandle);
+        [DllImport(Constants.TesseractDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "TessBaseAPISetImage2")]
+        public extern static void BaseApiSetImage(HandleRef handle, HandleRef pixHandle);
 
-        [RuntimeDllImport(Constants.TesseractDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "TessBaseAPISetInputName")]
-        void BaseApiSetInputName(HandleRef handle, string value);
+        [DllImport(Constants.TesseractDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "TessBaseAPISetInputName")]
+        public extern static void BaseApiSetInputName(HandleRef handle, string value);
 
-        [RuntimeDllImport(Constants.TesseractDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "TessBaseAPISetPageSegMode")]
-        void BaseAPISetPageSegMode(HandleRef handle, PageSegMode mode);
+        [DllImport(Constants.TesseractDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "TessBaseAPISetPageSegMode")]
+        public extern static void BaseAPISetPageSegMode(HandleRef handle, PageSegMode mode);
 
-        [RuntimeDllImport(Constants.TesseractDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "TessBaseAPISetRectangle")]
-        void BaseApiSetRectangle(HandleRef handle, int left, int top, int width, int height);
+        [DllImport(Constants.TesseractDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "TessBaseAPISetRectangle")]
+        public extern static void BaseApiSetRectangle(HandleRef handle, int left, int top, int width, int height);
 
-        [RuntimeDllImport(Constants.TesseractDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "TessBaseAPISetVariable")]
-        int BaseApiSetVariable(HandleRef handle, string name, IntPtr valPtr);
+        [DllImport(Constants.TesseractDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "TessBaseAPISetVariable")]
+        public extern static int BaseApiSetVariable(HandleRef handle, string name, IntPtr valPtr);
 
-        [RuntimeDllImport(Constants.TesseractDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "TessDeleteIntArray")]
-        void DeleteIntArray(IntPtr arr);
+        [DllImport(Constants.TesseractDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "TessDeleteIntArray")]
+        public extern static void DeleteIntArray(IntPtr arr);
 
-        [RuntimeDllImport(Constants.TesseractDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "TessDeleteText")]
-        void DeleteText(IntPtr textPtr);
+        [DllImport(Constants.TesseractDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "TessDeleteText")]
+        public extern static void DeleteText(IntPtr textPtr);
 
-        [RuntimeDllImport(Constants.TesseractDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "TessDeleteTextArray")]
-        void DeleteTextArray(IntPtr arr);
+        [DllImport(Constants.TesseractDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "TessDeleteTextArray")]
+        public extern static void DeleteTextArray(IntPtr arr);
 
         // Helper functions
-        [RuntimeDllImport(Constants.TesseractDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "TessVersion")]
-        IntPtr GetVersion();
+        [DllImport(Constants.TesseractDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "TessVersion")]
+        public extern static IntPtr GetVersion();
 
         // result iterator
 
-        [RuntimeDllImport(Constants.TesseractDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "TessPageIteratorBaseline")]
-        int PageIteratorBaseline(HandleRef handle, PageIteratorLevel level, out int x1, out int y1, out int x2, out int y2);
+        [DllImport(Constants.TesseractDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "TessPageIteratorBaseline")]
+        public extern static int PageIteratorBaseline(HandleRef handle, PageIteratorLevel level, out int x1, out int y1, out int x2, out int y2);
 
-        [RuntimeDllImport(Constants.TesseractDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "TessPageIteratorBegin")]
-        void PageIteratorBegin(HandleRef handle);
+        [DllImport(Constants.TesseractDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "TessPageIteratorBegin")]
+        public extern static void PageIteratorBegin(HandleRef handle);
 
-        [RuntimeDllImport(Constants.TesseractDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "TessPageIteratorBlockType")]
-        PolyBlockType PageIteratorBlockType(HandleRef handle);
+        [DllImport(Constants.TesseractDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "TessPageIteratorBlockType")]
+        public extern static PolyBlockType PageIteratorBlockType(HandleRef handle);
 
-        [RuntimeDllImport(Constants.TesseractDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "TessPageIteratorBoundingBox")]
-        int PageIteratorBoundingBox(HandleRef handle, PageIteratorLevel level, out int left, out int top, out int right, out int bottom);
+        [DllImport(Constants.TesseractDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "TessPageIteratorBoundingBox")]
+        public extern static int PageIteratorBoundingBox(HandleRef handle, PageIteratorLevel level, out int left, out int top, out int right, out int bottom);
 
-        [RuntimeDllImport(Constants.TesseractDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "TessPageIteratorCopy")]
-        IntPtr PageIteratorCopy(HandleRef handle);
+        [DllImport(Constants.TesseractDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "TessPageIteratorCopy")]
+        public extern static IntPtr PageIteratorCopy(HandleRef handle);
 
-        [RuntimeDllImport(Constants.TesseractDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "TessPageIteratorDelete")]
-        void PageIteratorDelete(HandleRef handle);
+        [DllImport(Constants.TesseractDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "TessPageIteratorDelete")]
+        public extern static void PageIteratorDelete(HandleRef handle);
 
-        [RuntimeDllImport(Constants.TesseractDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "TessPageIteratorGetBinaryImage")]
-        IntPtr PageIteratorGetBinaryImage(HandleRef handle, PageIteratorLevel level);
+        [DllImport(Constants.TesseractDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "TessPageIteratorGetBinaryImage")]
+        public extern static IntPtr PageIteratorGetBinaryImage(HandleRef handle, PageIteratorLevel level);
 
-        [RuntimeDllImport(Constants.TesseractDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "TessPageIteratorGetImage")]
-        IntPtr PageIteratorGetImage(HandleRef handle, PageIteratorLevel level, int padding, HandleRef originalImage, out int left, out int top);
+        [DllImport(Constants.TesseractDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "TessPageIteratorGetImage")]
+        public extern static IntPtr PageIteratorGetImage(HandleRef handle, PageIteratorLevel level, int padding, HandleRef originalImage, out int left, out int top);
 
-        [RuntimeDllImport(Constants.TesseractDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "TessPageIteratorIsAtBeginningOf")]
-        int PageIteratorIsAtBeginningOf(HandleRef handle, PageIteratorLevel level);
+        [DllImport(Constants.TesseractDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "TessPageIteratorIsAtBeginningOf")]
+        public extern static int PageIteratorIsAtBeginningOf(HandleRef handle, PageIteratorLevel level);
 
-        [RuntimeDllImport(Constants.TesseractDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "TessPageIteratorIsAtFinalElement")]
+        [DllImport(Constants.TesseractDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "TessPageIteratorIsAtFinalElement")]
+        public extern static
         int PageIteratorIsAtFinalElement(HandleRef handle, PageIteratorLevel level, PageIteratorLevel element);
 
         // page iterator
-        [RuntimeDllImport(Constants.TesseractDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "TessPageIteratorNext")]
-        int PageIteratorNext(HandleRef handle, PageIteratorLevel level);
+        [DllImport(Constants.TesseractDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "TessPageIteratorNext")]
+        public extern static int PageIteratorNext(HandleRef handle, PageIteratorLevel level);
 
-        [RuntimeDllImport(Constants.TesseractDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "TessPageIteratorOrientation")]
+        [DllImport(Constants.TesseractDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "TessPageIteratorOrientation")] public extern static
         void PageIteratorOrientation(HandleRef handle, out Orientation orientation, out WritingDirection writing_direction, out TextLineOrder textLineOrder, out float deskew_angle);
 
-        [RuntimeDllImport(Constants.TesseractDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "TessResultIteratorCopy")]
+        [DllImport(Constants.TesseractDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "TessResultIteratorCopy")] public extern static
         IntPtr ResultIteratorCopy(HandleRef handle);
 
-        [RuntimeDllImport(Constants.TesseractDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "TessResultIteratorDelete")]
+        [DllImport(Constants.TesseractDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "TessResultIteratorDelete")] public extern static
         void ResultIteratorDelete(HandleRef handle);
 
-        [RuntimeDllImport(Constants.TesseractDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "TessResultIteratorConfidence")]
+        [DllImport(Constants.TesseractDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "TessResultIteratorConfidence")] public extern static
         float ResultIteratorGetConfidence(HandleRef handle, PageIteratorLevel level);
 
-        [RuntimeDllImport(Constants.TesseractDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "TessResultIteratorWordFontAttributes")]
+        [DllImport(Constants.TesseractDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "TessResultIteratorWordFontAttributes")] public extern static
         IntPtr ResultIteratorWordFontAttributes(HandleRef handle, out bool isBold, out bool isItalic, out bool isUnderlined, out bool isMonospace, out bool isSerif, out bool isSmallCaps, out int pointSize, out int fontId);
 
-        [RuntimeDllImport(Constants.TesseractDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "TessResultIteratorWordIsFromDictionary")]
+        [DllImport(Constants.TesseractDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "TessResultIteratorWordIsFromDictionary")] public extern static
         bool ResultIteratorWordIsFromDictionary(HandleRef handle);
 
-        [RuntimeDllImport(Constants.TesseractDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "TessResultIteratorWordIsNumeric")]
+        [DllImport(Constants.TesseractDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "TessResultIteratorWordIsNumeric")] public extern static
         bool ResultIteratorWordIsNumeric(HandleRef handle);
 
-        [RuntimeDllImport(Constants.TesseractDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "TessResultIteratorWordRecognitionLanguage")]
+        [DllImport(Constants.TesseractDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "TessResultIteratorWordRecognitionLanguage")] public extern static
         IntPtr ResultIteratorWordRecognitionLanguageInternal(HandleRef handle);
 
-        [RuntimeDllImport(Constants.TesseractDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "TessResultIteratorSymbolIsSuperscript")]
+        [DllImport(Constants.TesseractDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "TessResultIteratorSymbolIsSuperscript")] public extern static
         bool ResultIteratorSymbolIsSuperscript(HandleRef handle);
 
-        [RuntimeDllImport(Constants.TesseractDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "TessResultIteratorSymbolIsSubscript")]
+        [DllImport(Constants.TesseractDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "TessResultIteratorSymbolIsSubscript")] public extern static
         bool ResultIteratorSymbolIsSubscript(HandleRef handle);
 
-        [RuntimeDllImport(Constants.TesseractDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "TessResultIteratorSymbolIsDropcap")]
+        [DllImport(Constants.TesseractDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "TessResultIteratorSymbolIsDropcap")] public extern static
         bool ResultIteratorSymbolIsDropcap(HandleRef handle);
 
-        [RuntimeDllImport(Constants.TesseractDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "TessResultIteratorGetPageIterator")]
+        [DllImport(Constants.TesseractDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "TessResultIteratorGetPageIterator")] public extern static
         IntPtr ResultIteratorGetPageIterator(HandleRef handle);
 
-        [RuntimeDllImport(Constants.TesseractDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "TessResultIteratorGetUTF8Text")]
+        [DllImport(Constants.TesseractDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "TessResultIteratorGetUTF8Text")] public extern static
         IntPtr ResultIteratorGetUTF8TextInternal(HandleRef handle, PageIteratorLevel level);
 
         #region Choice Iterator
@@ -231,14 +233,14 @@ namespace Tesseract.Interop
         /// </summary>
         /// <param name="handle"></param>
         /// <returns></returns>
-        [RuntimeDllImport(Constants.TesseractDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "TessResultIteratorGetChoiceIterator")]
+        [DllImport(Constants.TesseractDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "TessResultIteratorGetChoiceIterator")] public extern static
         IntPtr ResultIteratorGetChoiceIterator(HandleRef handle);
 
         /// <summary>
         /// Native API call to TessChoiceIteratorDelete
         /// </summary>
         /// <param name="handle"></param>
-        [RuntimeDllImport(Constants.TesseractDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "TessChoiceIteratorDelete")]
+        [DllImport(Constants.TesseractDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "TessChoiceIteratorDelete")] public extern static
         void ChoiceIteratorDelete(HandleRef handle);
 
         /// <summary>
@@ -246,7 +248,7 @@ namespace Tesseract.Interop
         /// </summary>
         /// <param name="handle"></param>
         /// <returns></returns>
-        [RuntimeDllImport(Constants.TesseractDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "TessChoiceIteratorNext")]
+        [DllImport(Constants.TesseractDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "TessChoiceIteratorNext")] public extern static
         int ChoiceIteratorNext(HandleRef handle);
 
         /// <summary>
@@ -254,7 +256,7 @@ namespace Tesseract.Interop
         /// </summary>
         /// <param name="handle"></param>
         /// <returns></returns>
-        [RuntimeDllImport(Constants.TesseractDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "TessChoiceIteratorGetUTF8Text")]
+        [DllImport(Constants.TesseractDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "TessChoiceIteratorGetUTF8Text")] public extern static
         IntPtr ChoiceIteratorGetUTF8TextInternal(HandleRef handle);
 
         /// <summary>
@@ -262,71 +264,71 @@ namespace Tesseract.Interop
         /// </summary>
         /// <param name="handle"></param>
         /// <returns></returns>
-        [RuntimeDllImport(Constants.TesseractDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "TessChoiceIteratorConfidence")]
+        [DllImport(Constants.TesseractDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "TessChoiceIteratorConfidence")] public extern static
         float ChoiceIteratorGetConfidence(HandleRef handle);
 
         #endregion Choice Iterator
 
-        [RuntimeDllImport(Constants.TesseractDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "TessBaseAPIPrintVariablesToFile")]
+        [DllImport(Constants.TesseractDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "TessBaseAPIPrintVariablesToFile")] public extern static
         int BaseApiPrintVariablesToFile(HandleRef handle, string filename);
 
         #region Renderer API
 
-        [RuntimeDllImport(Constants.TesseractDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "TessTextRendererCreate")]
+        [DllImport(Constants.TesseractDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "TessTextRendererCreate")] public extern static
         IntPtr TextRendererCreate(string outputbase);
 
-        [RuntimeDllImport(Constants.TesseractDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "TessAltoRendererCreate")]
+        [DllImport(Constants.TesseractDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "TessAltoRendererCreate")] public extern static
         IntPtr AltoRendererCreate(string outputbase);
 
-        [RuntimeDllImport(Constants.TesseractDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "TessTsvRendererCreate")]
+        [DllImport(Constants.TesseractDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "TessTsvRendererCreate")] public extern static
         IntPtr TsvRendererCreate(string outputbase);
 
-        [RuntimeDllImport(Constants.TesseractDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "TessHOcrRendererCreate")]
+        [DllImport(Constants.TesseractDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "TessHOcrRendererCreate")] public extern static
         IntPtr HOcrRendererCreate(string outputbase);
 
-        [RuntimeDllImport(Constants.TesseractDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "TessHOcrRendererCreate2")]
+        [DllImport(Constants.TesseractDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "TessHOcrRendererCreate2")] public extern static
         IntPtr HOcrRendererCreate2(string outputbase, int font_info);
 
-        [RuntimeDllImport(Constants.TesseractDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "TessPDFRendererCreate")]
+        [DllImport(Constants.TesseractDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "TessPDFRendererCreate")] public extern static
         IntPtr PDFRendererCreate(string outputbase, IntPtr datadir, int textonly);
         
-        [RuntimeDllImport(Constants.TesseractDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "TessUnlvRendererCreate")]
+        [DllImport(Constants.TesseractDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "TessUnlvRendererCreate")] public extern static
         IntPtr UnlvRendererCreate(string outputbase);
 
-        [RuntimeDllImport(Constants.TesseractDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "TessBoxTextRendererCreate")]
+        [DllImport(Constants.TesseractDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "TessBoxTextRendererCreate")] public extern static
         IntPtr BoxTextRendererCreate(string outputbase);
 
-        [RuntimeDllImport(Constants.TesseractDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "TessLSTMBoxRendererCreate")]
+        [DllImport(Constants.TesseractDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "TessLSTMBoxRendererCreate")] public extern static
         IntPtr LSTMBoxRendererCreate(string outputbase);
 
-        [RuntimeDllImport(Constants.TesseractDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "TessWordStrBoxRendererCreate")]
+        [DllImport(Constants.TesseractDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "TessWordStrBoxRendererCreate")] public extern static
         IntPtr WordStrBoxRendererCreate(string outputbase);
 
-        [RuntimeDllImport(Constants.TesseractDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "TessDeleteResultRenderer")]
+        [DllImport(Constants.TesseractDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "TessDeleteResultRenderer")] public extern static
         void DeleteResultRenderer(HandleRef renderer);
 
-        [RuntimeDllImport(Constants.TesseractDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "TessResultRendererInsert")]
+        [DllImport(Constants.TesseractDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "TessResultRendererInsert")] public extern static
         void ResultRendererInsert(HandleRef renderer, HandleRef next);
 
-        [RuntimeDllImport(Constants.TesseractDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "TessResultRendererNext")]
+        [DllImport(Constants.TesseractDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "TessResultRendererNext")] public extern static
         IntPtr ResultRendererNext(HandleRef renderer);
 
-        [RuntimeDllImport(Constants.TesseractDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "TessResultRendererBeginDocument")]
+        [DllImport(Constants.TesseractDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "TessResultRendererBeginDocument")] public extern static
         int ResultRendererBeginDocument(HandleRef renderer, IntPtr titlePtr);
 
-        [RuntimeDllImport(Constants.TesseractDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "TessResultRendererAddImage")]
+        [DllImport(Constants.TesseractDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "TessResultRendererAddImage")] public extern static
         int ResultRendererAddImage(HandleRef renderer, HandleRef api);
 
-        [RuntimeDllImport(Constants.TesseractDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "TessResultRendererEndDocument")]
+        [DllImport(Constants.TesseractDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "TessResultRendererEndDocument")] public extern static
         int ResultRendererEndDocument(HandleRef renderer);
 
-        [RuntimeDllImport(Constants.TesseractDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "TessResultRendererExtention")]
+        [DllImport(Constants.TesseractDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "TessResultRendererExtention")] public extern static
         IntPtr ResultRendererExtention(HandleRef renderer);
 
-        [RuntimeDllImport(Constants.TesseractDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "TessResultRendererTitle")]
+        [DllImport(Constants.TesseractDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "TessResultRendererTitle")] public extern static
         IntPtr ResultRendererTitle(HandleRef renderer);
 
-        [RuntimeDllImport(Constants.TesseractDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "TessResultRendererImageNum")]
+        [DllImport(Constants.TesseractDllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "TessResultRendererImageNum")] public extern static
         int ResultRendererImageNum(HandleRef renderer);
 
         #endregion Renderer API
@@ -362,21 +364,9 @@ namespace Tesseract.Interop
 
         public const string htmlEndTag = "</body>\n</html>\n";
 
-        private static ITessApiSignatures native;
-
-        public static ITessApiSignatures Native
-        {
-            get
-            {
-                if (native == null)
-                    Initialize();
-                return native;
-            }
-        }
-
         public static string BaseApiGetVersion()
         {
-            IntPtr versionHandle = Native.GetVersion();
+            IntPtr versionHandle = ITessApiSignatures.GetVersion();
             if (versionHandle != IntPtr.Zero)
             {
                 var result = MarshalHelper.PtrToString(versionHandle, Encoding.UTF8);
@@ -388,10 +378,10 @@ namespace Tesseract.Interop
 
         public static string BaseAPIGetHOCRText(HandleRef handle, int pageNum)
         {
-            IntPtr txtHandle = Native.BaseApiGetHOCRTextInternal(handle, pageNum);
+            IntPtr txtHandle = ITessApiSignatures.BaseApiGetHOCRTextInternal(handle, pageNum);
             if (txtHandle != IntPtr.Zero) {
                 var result = MarshalHelper.PtrToString(txtHandle, Encoding.UTF8);
-                TessApi.Native.DeleteText(txtHandle);
+                ITessApiSignatures.DeleteText(txtHandle);
                 return htmlBeginTag + result + htmlEndTag;
             } else {
                 return null;
@@ -401,10 +391,10 @@ namespace Tesseract.Interop
         //Just Copied:
         public static string BaseAPIGetHOCRText2(HandleRef handle, int pageNum)
         {
-            IntPtr txtHandle = Native.BaseApiGetHOCRTextInternal(handle, pageNum);
+            IntPtr txtHandle = ITessApiSignatures.BaseApiGetHOCRTextInternal(handle, pageNum);
             if (txtHandle != IntPtr.Zero) {
                 var result = MarshalHelper.PtrToString(txtHandle, Encoding.UTF8);
-                TessApi.Native.DeleteText(txtHandle);
+                ITessApiSignatures.DeleteText(txtHandle);
                 return xhtmlBeginTag + result + xhtmlEndTag;
             } else {
                 return null;
@@ -413,10 +403,10 @@ namespace Tesseract.Interop
 
         public static string BaseAPIGetAltoText(HandleRef handle, int pageNum)
         {
-            IntPtr txtHandle = Native.BaseApiGetAltoTextInternal(handle, pageNum);
+            IntPtr txtHandle = ITessApiSignatures.BaseApiGetAltoTextInternal(handle, pageNum);
             if (txtHandle != IntPtr.Zero) {
                 var result = MarshalHelper.PtrToString(txtHandle, Encoding.UTF8);
-                TessApi.Native.DeleteText(txtHandle);
+                ITessApiSignatures.DeleteText(txtHandle);
                 return result;
             } else {
                 return null;
@@ -425,10 +415,10 @@ namespace Tesseract.Interop
 
         public static string BaseAPIGetTsvText(HandleRef handle, int pageNum)
         {
-            IntPtr txtHandle = Native.BaseApiGetTsvTextInternal(handle, pageNum);
+            IntPtr txtHandle = ITessApiSignatures.BaseApiGetTsvTextInternal(handle, pageNum);
             if (txtHandle != IntPtr.Zero) {
                 var result = MarshalHelper.PtrToString(txtHandle, Encoding.UTF8);
-                TessApi.Native.DeleteText(txtHandle);
+                ITessApiSignatures.DeleteText(txtHandle);
                 return result;
             } else {
                 return null;
@@ -437,11 +427,11 @@ namespace Tesseract.Interop
 
         public static string BaseAPIGetBoxText(HandleRef handle, int pageNum)
         {
-            IntPtr txtHandle = Native.BaseApiGetBoxTextInternal(handle, pageNum);
+            IntPtr txtHandle = ITessApiSignatures.BaseApiGetBoxTextInternal(handle, pageNum);
             if (txtHandle != IntPtr.Zero)
             {
                 var result = MarshalHelper.PtrToString(txtHandle, Encoding.UTF8);
-                TessApi.Native.DeleteText(txtHandle);
+                ITessApiSignatures.DeleteText(txtHandle);
                 return result;
             }
             else
@@ -452,11 +442,11 @@ namespace Tesseract.Interop
 
         public static string BaseAPIGetLSTMBoxText(HandleRef handle, int pageNum)
         {
-            IntPtr txtHandle = Native.BaseApiGetLSTMBoxTextInternal(handle, pageNum);
+            IntPtr txtHandle = ITessApiSignatures.BaseApiGetLSTMBoxTextInternal(handle, pageNum);
             if (txtHandle != IntPtr.Zero)
             {
                 var result = MarshalHelper.PtrToString(txtHandle, Encoding.UTF8);
-                TessApi.Native.DeleteText(txtHandle);
+                ITessApiSignatures.DeleteText(txtHandle);
                 return result;
             }
             else
@@ -467,11 +457,11 @@ namespace Tesseract.Interop
 
         public static string BaseAPIGetWordStrBoxText(HandleRef handle, int pageNum)
         {
-            IntPtr txtHandle = Native.BaseApiGetWordStrBoxTextInternal(handle, pageNum);
+            IntPtr txtHandle = ITessApiSignatures.BaseApiGetWordStrBoxTextInternal(handle, pageNum);
             if (txtHandle != IntPtr.Zero)
             {
                 var result = MarshalHelper.PtrToString(txtHandle, Encoding.UTF8);
-                TessApi.Native.DeleteText(txtHandle);
+                ITessApiSignatures.DeleteText(txtHandle);
                 return result;
             }
             else
@@ -482,11 +472,11 @@ namespace Tesseract.Interop
 
         public static string BaseAPIGetUNLVText(HandleRef handle)
         {
-            IntPtr txtHandle = Native.BaseApiGetUNLVTextInternal(handle);
+            IntPtr txtHandle = ITessApiSignatures.BaseApiGetUNLVTextInternal(handle);
             if (txtHandle != IntPtr.Zero)
             {
                 var result = MarshalHelper.PtrToString(txtHandle, Encoding.UTF8);
-                TessApi.Native.DeleteText(txtHandle);
+                ITessApiSignatures.DeleteText(txtHandle);
                 return result;
             }
             else
@@ -497,7 +487,7 @@ namespace Tesseract.Interop
 
         public static string BaseApiGetStringVariable(HandleRef handle, string name)
         {
-            var resultHandle = Native.BaseApiGetStringVariableInternal(handle, name);
+            var resultHandle = ITessApiSignatures.BaseApiGetStringVariableInternal(handle, name);
             if (resultHandle != IntPtr.Zero) {
                 return MarshalHelper.PtrToString(resultHandle, Encoding.UTF8);
             } else {
@@ -507,10 +497,10 @@ namespace Tesseract.Interop
 
         public static string BaseAPIGetUTF8Text(HandleRef handle)
         {
-            IntPtr txtHandle = Native.BaseAPIGetUTF8TextInternal(handle);
+            IntPtr txtHandle = ITessApiSignatures.BaseAPIGetUTF8TextInternal(handle);
             if (txtHandle != IntPtr.Zero) {
                 var result = MarshalHelper.PtrToString(txtHandle, Encoding.UTF8);
-                TessApi.Native.DeleteText(txtHandle);
+                ITessApiSignatures.DeleteText(txtHandle);
                 return result;
             } else {
                 return null;
@@ -546,7 +536,7 @@ namespace Tesseract.Interop
                 i++;
             }
 
-            return Native.BaseApiInit(handle, datapath, language, mode,
+            return ITessApiSignatures.BaseApiInit(handle, datapath, language, mode,
                 configFilesArray, configFilesArray.Length,
                 varNames, varValues, new UIntPtr((uint)varNames.Length), setOnlyNonDebugParams);
         }
@@ -556,7 +546,7 @@ namespace Tesseract.Interop
             IntPtr valuePtr = IntPtr.Zero;
             try {
                 valuePtr = MarshalHelper.StringToPtr(value, Encoding.UTF8);
-                return Native.BaseApiSetDebugVariable(handle, name, valuePtr);
+                return ITessApiSignatures.BaseApiSetDebugVariable(handle, name, valuePtr);
             } finally {
                 if (valuePtr != IntPtr.Zero) {
                     Marshal.FreeHGlobal(valuePtr);
@@ -569,19 +559,11 @@ namespace Tesseract.Interop
             IntPtr valuePtr = IntPtr.Zero;
             try {
                 valuePtr = MarshalHelper.StringToPtr(value, Encoding.UTF8);
-                return Native.BaseApiSetVariable(handle, name, valuePtr);
+                return ITessApiSignatures.BaseApiSetVariable(handle, name, valuePtr);
             } finally {
                 if (valuePtr != IntPtr.Zero) {
                     Marshal.FreeHGlobal(valuePtr);
                 }
-            }
-        }
-
-        public static void Initialize()
-        {
-            if (native == null) {
-                LeptonicaApi.Initialize();
-                native = InteropRuntimeImplementer.CreateInstance<ITessApiSignatures>();
             }
         }
 
@@ -590,7 +572,7 @@ namespace Tesseract.Interop
             // per docs (ltrresultiterator.h:118 as of 4897796 in github:tesseract-ocr/tesseract)
             // this return value should *NOT* be deleted.
             IntPtr txtHandle =
-                Native.ResultIteratorWordRecognitionLanguageInternal(handle);
+                ITessApiSignatures.ResultIteratorWordRecognitionLanguageInternal(handle);
 
             return txtHandle != IntPtr.Zero
                 ? MarshalHelper.PtrToString(txtHandle, Encoding.UTF8)
@@ -599,10 +581,10 @@ namespace Tesseract.Interop
 
         public static string ResultIteratorGetUTF8Text(HandleRef handle, PageIteratorLevel level)
         {
-            IntPtr txtHandle = Native.ResultIteratorGetUTF8TextInternal(handle, level);
+            IntPtr txtHandle = ITessApiSignatures.ResultIteratorGetUTF8TextInternal(handle, level);
             if (txtHandle != IntPtr.Zero) {
                 var result = MarshalHelper.PtrToString(txtHandle, Encoding.UTF8);
-                TessApi.Native.DeleteText(txtHandle);
+                ITessApiSignatures.DeleteText(txtHandle);
                 return result;
             } else {
                 return null;
@@ -621,7 +603,7 @@ namespace Tesseract.Interop
         internal static string ChoiceIteratorGetUTF8Text(HandleRef choiceIteratorHandle)
         {
             Guard.Require("choiceIteratorHandle", choiceIteratorHandle.Handle != IntPtr.Zero, "ChoiceIterator Handle cannot be a null IntPtr and is required");
-            IntPtr txtChoiceHandle = Native.ChoiceIteratorGetUTF8TextInternal(choiceIteratorHandle);
+            IntPtr txtChoiceHandle = ITessApiSignatures.ChoiceIteratorGetUTF8TextInternal(choiceIteratorHandle);
             return MarshalHelper.PtrToString(txtChoiceHandle, Encoding.UTF8);
         }
 

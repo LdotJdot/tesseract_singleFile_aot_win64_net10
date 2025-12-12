@@ -43,11 +43,11 @@ namespace InteropDotNet
                                         
                     IntPtr dllHandle = CheckCustomSearchPath(fileName, platformName);
                     if (dllHandle == IntPtr.Zero)
-                        dllHandle = CheckExecutingAssemblyDomain(fileName, platformName);
-                    if (dllHandle == IntPtr.Zero)
                         dllHandle = CheckCurrentAppDomain(fileName, platformName);
                     if (dllHandle == IntPtr.Zero)
                         dllHandle = CheckCurrentAppDomainBin(fileName, platformName);
+                    if (dllHandle == IntPtr.Zero)
+                        dllHandle = CheckExecutingAssemblyDomain(fileName, platformName);
                     if (dllHandle == IntPtr.Zero)
                         dllHandle = CheckWorkingDirecotry(fileName, platformName);
 
